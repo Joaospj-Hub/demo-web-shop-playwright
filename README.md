@@ -17,7 +17,7 @@ Le projet utilise TypeScript et Playwright Test pour automatiser les tests fonct
 ```text
 demo-web-shop-playwright/
 │
-├── e2e/
+├── tests/
 │   └── ct-ins-001.spec.ts
 │
 ├── playwright.config.ts
@@ -27,7 +27,7 @@ demo-web-shop-playwright/
  ```
  
 ### Organisation des fichiers
-- `e2e/` : contient les scénarios de tests automatisés développés en TypeScript.
+- `tests/` : contient les scénarios de tests automatisés développés en TypeScript.
 - `playwright.config.ts` : centralise la configuration de Playwright Test, notamment les navigateurs et le rapport HTML.
 - `package.json` : définit les dépendances et les informations du projet.
 - `package-lock.json` : verrouille les versions des dépendances pour garantir une installation reproductible.
@@ -76,7 +76,7 @@ La configuration actuelle prévoit trois navigateurs :
 ```bash
 npx playwright test
 ```
-Cette commande lance les tests détectés dans le dossier `e2e/`, selon les projets définis dans `playwright.config.ts`.
+Cette commande lance les tests détectés dans le dossier `tests/`, selon les projets définis dans `playwright.config.ts`.
 ### 6.2. Exécuter les tests sur Chromium uniquement
 ```bash
 npx playwright test --project=chromium
@@ -84,7 +84,7 @@ npx playwright test --project=chromium
 ### 6.3. Exécuter un cas de test précis
 **CT-INS-001 : Inscription refusée avec un mot de passe de 5 caractères**
 ```bash
-npx playwright test e2e/ct-ins-001.spec.ts --project=chromium
+npx playwright test tests/ct-ins-001.spec.ts --project=chromium
 ```
 ### 6.4. Exécuter les tests avec le navigateur visible
 ```bash
@@ -121,7 +121,7 @@ Les résultats permettent de suivre l'exécution des scénarios automatisés et 
 
 ## 10. Tests Playwright TypeScript (migration en cours)
 
-Le projet est en cours de migration vers Playwright TypeScript. Les nouveaux tests se trouvent dans le dossier `e2e/`.
+Le projet est en cours de migration vers Playwright TypeScript. Les nouveaux tests se trouvent dans le dossier `tests/`.
 
 ### 10.1. Prérequis
 
@@ -155,7 +155,7 @@ npx playwright install chromium
 
 ### 10.4. Exécuter les tests
 
-Cette commande lance tous les tests du dossier `e2e/` :
+Cette commande lance tous les tests du dossier `tests/` :
 
 ```bash
 npx playwright test
