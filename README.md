@@ -1,9 +1,10 @@
 # Demo Web Shop - Tests automatisés
+
 ## 1. Présentation
 Ce projet contient les tests automatisés de l'application [Demo Web Shop](https://demowebshop.tricentis.com/), développés avec Playwright.
 L'objectif est de mettre en place une architecture de tests automatisés maintenable, réutilisable et traçable avec les cas de test fonctionnels définis dans Squash.
-Le projet est actuellement en cours de migration de **Python / Playwright / Pytest vers TypeScript / Playwright Test**.
-Les nouveaux tests sont développés en TypeScript. Les anciens fichiers Python sont conservés temporairement pendant la migration.
+Le projet utilise TypeScript et Playwright Test pour automatiser les tests fonctionnels de Demo Web Shop.
+
 ## 2. Technologies utilisées
 - Node.js (version 20 minimum)
 - npm
@@ -11,6 +12,7 @@ Les nouveaux tests sont développés en TypeScript. Les anciens fichiers Python 
 - Playwright Test (version 1.65.1)
 - Git / GitHub
 - Visual Studio Code
+
 ## 3. Structure du projet
 ```text
 demo-web-shop-playwright/
@@ -18,22 +20,18 @@ demo-web-shop-playwright/
 ├── e2e/
 │   └── ct-ins-001.spec.ts
 │
-├── pages/
-│ 
-├── tests/
-│
 ├── playwright.config.ts
 ├── package.json
 ├── package-lock.json
 └── README.md
+ ```
  
-```
 ### Organisation des fichiers
 - `e2e/` : contient les scénarios de tests automatisés développés en TypeScript.
 - `playwright.config.ts` : centralise la configuration de Playwright Test, notamment les navigateurs et le rapport HTML.
 - `package.json` : définit les dépendances et les informations du projet.
 - `package-lock.json` : verrouille les versions des dépendances pour garantir une installation reproductible.
-- `tests/` et `pages/` : contiennent encore les anciens fichiers Python, conservés pendant la migration.
+
 ## 4. Prérequis
 Avant de commencer, installer :
 - Node.js version 20 minimum.
@@ -46,6 +44,7 @@ node --version
 npm --version
 git --version
 ```
+
 ## 5. Installation et configuration
 ### 5.1. Récupérer le projet
 Cloner le dépôt Git :
@@ -71,6 +70,7 @@ La configuration actuelle prévoit trois navigateurs :
 - Chromium
 - Firefox
 - WebKit
+
 ## 6. Exécution des tests
 ### 6.1. Exécuter l'ensemble des tests
 ```bash
@@ -117,8 +117,5 @@ Playwright affiche directement dans le terminal le résultat de chaque test exé
 - `skipped` : le test a été ignoré.
 Les résultats permettent de suivre l'exécution des scénarios automatisés et d'identifier rapidement les éventuelles régressions.
 
-## 10. État de la migration
-La migration de Python / Playwright / Pytest vers TypeScript / Playwright Test est en cours.
-Les nouveaux scénarios sont développés en TypeScript dans le dossier `e2e/`.
-Les anciens fichiers Python restent présents temporairement afin de permettre une transition progressive.
-La documentation et la structure du projet seront mises à jour au fur et à mesure de l'avancement de cette migration.
+## 10. État du projet
+La migration de Python / Playwright / Pytest vers TypeScript / Playwright Test est terminée. Les scénarios automatisés sont désormais développés en TypeScript dans le dossier `e2e/`.
