@@ -1,179 +1,389 @@
 # Demo Web Shop - Tests automatisés
-## 1. Présentation
-Ce projet contient des tests automatisés de l'application Demo Web Shop développés avec Python, Playwright et Pytest.
-Le premier périmètre fonctionnel concerne l'inscription d'un nouvel utilisateur.
-L'objectif est de mettre en place une architecture de tests maintenable, réutilisable et traçable avec les cas de test définis dans Squash.
+
+## 1. Présentation du projet
+
+Ce projet a pour objectif de développer et d'exécuter des tests automatisés sur l'application web [Demo Web Shop](https://demowebshop.tricentis.com/).
+
+Les tests permettent de vérifier le bon fonctionnement des principales fonctionnalités de l'application, notamment les parcours d'inscription et la gestion des données saisies par l'utilisateur.
+
+Le projet utilise **Playwright avec TypeScript** et le framework **Playwright Test**.
+
+Les scénarios de tests sont associés aux cas de test définis dans Squash afin d'assurer leur traçabilité.
+
+### 1.1. Objectifs
+
+- Automatiser les scénarios de tests fonctionnels.
+
+- Vérifier les comportements attendus de l'application.
+
+- Détecter les régressions.
+
+- Faciliter la maintenance et la réutilisation des tests.
+
+- Assurer la traçabilité entre les tests automatisés et les cas de test Squash.
+
+- Permettre l'exécution des tests sur plusieurs navigateurs.
+
 ## 2. Technologies utilisées
-- Python 3.13
-- Playwright
-- Pytest
-- Git / GitHub
-- Visual Studio Code
-## 3. Structure du projet
-```text
-Projets_Playwright/
-├── pages/
-│   ├── base_page.py
-│   └── register_page.py
-├── tests/
-│   └── test_registration.py
-├── conftest.py
-├── test_data.py
-├── pytest.ini
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
-### Organisation des fichiers
-- `pages/` : contient les objets pages et les interactions avec l'application.
-- `tests/` : contient les scénarios de tests automatisés.
-- `conftest.py` : centralise les fixtures Pytest, notamment l'initialisation du navigateur.
-- `test_data.py` : centralise les données utilisées par les tests.
-- `pytest.ini` : configure Pytest et les marqueurs de traçabilité Squash.
-- `requirements.txt` : liste les dépendances Python du projet.
-## 4. Prérequis
-Avant de commencer, les outils suivants doivent être installés :
-- Python 3.13
-- Git
-- Visual Studio Code (recommandé)
-## 5. Installation et configuration
-### 5.1. Récupérer le projet
-Cloner le dépôt Git :
-```bash
-git clone https://github.com/StephaneD94/demo-web-shop-playwright.git
-```
-Se placer dans le dossier du projet :
-```bash
-cd demo-web-shop-playwright
-```
-### 5.2. Créer l'environnement virtuel
-**Windows :**
-```powershell
-py -3.13 -m venv .venv
-```
-**macOS / Linux :**
-```bash
-python3.13 -m venv .venv
-```
-### 5.3. Activer l'environnement virtuel
-**Windows PowerShell :**
-```powershell
-.venv\Scripts\Activate.ps1
-```
-Si PowerShell bloque l'activation, utiliser l'invite de commandes :
-```cmd
-.venv\Scripts\activate.bat
-```
-**macOS / Linux :**
-```bash
-source .venv/bin/activate
-```
-### 5.4. Installer les dépendances
-Sur Windows, macOS et Linux :
-```bash
-python -m pip install -r requirements.txt
-```
-### 5.5. Installer le navigateur Chromium
-```bash
-python -m playwright install chromium
-```
-## 6. Exécution des tests
-### 6.1. Exécuter l'ensemble des tests
-```bash
-python -m pytest tests -v
-```
-Cette commande lance tous les tests présents dans le dossier `tests/`.
-### 6.2. Exécuter uniquement les tests associés à Squash
-```bash
-python -m pytest -m squash -v
-```
-Cette commande sélectionne les tests portant le marqueur `squash`.
-### 6.3. Exécuter un cas de test précis
-**CT-INS-001 : Mot de passe trop court**
-```bash
-python -m pytest tests/test_registration.py::test_ct_ins_001_short_password -v
-```
-**CT-INS-005 : Confirmation de mot de passe différente**
-```bash
-python -m pytest tests/test_registration.py::test_ct_ins_005_different_password_confirmation -v
-```
-## 7. Génération des rapports HTML
-Le projet utilise le plugin `pytest-html` pour générer des rapports d'exécution au format HTML.
-### Générer un rapport HTML
-Créer le dossier `reports/` à la racine du projet, puis exécuter :
-   python -m pytest tests -v --html=reports/rapport_tests.html --self-contained-html
-Le rapport est généré dans le dossier `reports/`.
-### Consulter le rapport
-Ouvrir le fichier `reports/rapport_tests.html` dans un navigateur pour consulter :
-- Le nombre de tests réussis et échoués.
-- Le résultat de chaque test.
-- La durée d'exécution.
-- Les éventuelles erreurs.
-Le rapport permet de visualiser rapidement les résultats d'une campagne de tests automatisés.
 
-## 8. Traçabilité avec Squash
-Les tests automatisés associés aux cas de test Squash utilisent des marqueurs Pytest.
-| Identifiant Squash | Scénario automatisé |
+| Technologie | Utilisation |
+
 |---|---|
-| CT-INS-001 | Refus d'inscription avec un mot de passe trop court |
-| CT-INS-005 | Refus d'inscription avec une confirmation de mot de passe différente |
-Cette organisation permet d'identifier les tests correspondant aux cas de test fonctionnels et de les exécuter individuellement ou par groupe.
 
-## 9. Résultats des tests
-Pytest affiche directement dans le terminal le résultat de chaque test exécuté.
-- `PASSED` : le test a réussi.
-- `FAILED` : le test a échoué.
-- `SKIPPED` : le test a été ignoré.
-Les résultats permettent de suivre l'exécution des scénarios automatisés et d'identifier rapidement les éventuelles régressions.
+| TypeScript | Langage de programmation utilisé pour les tests |
 
+| Playwright | Automatisation des interactions avec le navigateur |
 
+| Playwright Test | Framework d'exécution et de gestion des tests |
 
-## 10. Tests Playwright TypeScript (migration en cours)
+| Node.js | Environnement d'exécution JavaScript |
 
-Le projet est en cours de migration vers Playwright TypeScript. Les nouveaux tests se trouvent dans le dossier `e2e/`.
+| npm | Gestionnaire de dépendances |
 
-### 10.1. Prérequis
+| Git | Gestion de versions |
 
-Installer **Node.js v26.13.1 (LTS)** avec l'installateur macOS ou Windows : https://nodejs.org
+| GitHub | Hébergement du dépôt et gestion des Pull Requests |
+
+| VS Code | Environnement de développement |
+
+## 3. Structure du projet
+
+Le projet est organisé autour du dossier `tests/`, qui regroupe les scénarios de tests automatisés.
+
+```text
+
+demo-web-shop-playwright/
+
+│
+
+├── tests/
+
+│   ├── ct-ins-001.spec.ts
+
+│   ├── ct-ins-002.spec.ts
+
+│   └── ct-ins-004.spec.ts
+
+│
+
+├── playwright.config.ts
+
+├── package.json
+
+├── package-lock.json
+
+├── .gitignore
+
+└── README.md
+
+```
+
+### 3.1. Description des principaux éléments
+
+| Élément | Description |
+
+|---|---|
+
+| `tests/` | Contient les scénarios de tests automatisés TypeScript |
+
+| `*.spec.ts` | Fichiers contenant les scénarios de tests Playwright |
+
+| `playwright.config.ts` | Configuration générale de Playwright |
+
+| `package.json` | Déclare les dépendances et les informations du projet |
+
+| `package-lock.json` | Garantit l'installation des versions exactes des dépendances |
+
+| `.gitignore` | Définit les fichiers et dossiers exclus du dépôt Git |
+
+| `README.md` | Documentation du projet |
+
+## 4. Prérequis
+
+Avant de pouvoir exécuter les tests, les outils suivants doivent être installés sur la machine :
+
+- Node.js version 20 minimum.
+
+- npm (installé avec Node.js).
+
+- Git.
+
+- Visual Studio Code (recommandé).
+
+### 4.1. Vérifier les installations
 
 Vérifier la version de Node.js :
 
 ```bash
+
 node --version
+
 ```
 
-Vérifier la version de npm (installé avec Node.js) :
+Vérifier la version de npm :
 
 ```bash
+
 npm --version
+
 ```
 
-### 10.2. Installer les dépendances
-
-Depuis la racine du projet, installer les bibliothèques aux versions exactes du fichier `package-lock.json` :
+Vérifier la version de Git :
 
 ```bash
+
+git --version
+
+```
+
+## 5. Installation du projet
+
+### 5.1. Récupérer le dépôt Git
+
+Depuis un terminal, se placer dans le répertoire où le projet doit être installé.
+
+Cloner le dépôt :
+
+```bash
+
+git clone https://github.com/Joaospj-Hub/demo-web-shop-playwright.git
+
+```
+
+Se positionner dans le répertoire du projet :
+
+```bash
+
+cd demo-web-shop-playwright
+
+```
+
+### 5.2. Installer les dépendances
+
+Depuis la racine du projet, exécuter :
+
+```bash
+
 npm ci
+
 ```
 
-### 10.3. Installer le navigateur Chromium
+Cette commande installe les dépendances définies dans `package-lock.json`, en respectant les versions verrouillées du projet.
+
+### 5.3. Installer les navigateurs Playwright
+
+Installer les navigateurs nécessaires à l'exécution des tests :
 
 ```bash
-npx playwright install chromium
+
+npx playwright install
+
 ```
 
-### 10.4. Exécuter les tests
+Les navigateurs configurés dans le projet sont :
 
-Cette commande lance tous les tests du dossier `e2e/` :
+- Chromium
+
+- Firefox
+
+- WebKit
+
+## 6. Exécution des tests
+
+Les commandes suivantes doivent être exécutées depuis la racine du projet.
+
+### 6.1. Exécuter tous les tests
+
+Cette commande lance l'ensemble des scénarios présents dans le dossier `tests/` :
 
 ```bash
+
 npx playwright test
+
 ```
 
-### 10.5. Consulter le rapport HTML
+### 6.2. Exécuter les tests sur un navigateur spécifique
 
-Cette commande ouvre le rapport des derniers tests dans le navigateur :
+Exécuter les tests sur Chromium :
 
 ```bash
-npx playwright show-report
+
+npx playwright test --project=chromium
+
 ```
+
+Exécuter les tests sur Firefox :
+
+```bash
+
+npx playwright test --project=firefox
+
+```
+
+Exécuter les tests sur WebKit :
+
+```bash
+
+npx playwright test --project=webkit
+
+```
+
+### 6.3. Exécuter un scénario spécifique
+
+Il est possible de lancer un seul fichier de test.
+
+Exemple :
+
+```bash
+
+npx playwright test tests/ct-ins-001.spec.ts
+
+```
+
+Pour lancer ce scénario uniquement sur Chromium :
+
+```bash
+
+npx playwright test tests/ct-ins-001.spec.ts --project=chromium
+
+```
+
+### 6.4. Exécuter les tests avec le navigateur visible
+
+Pour visualiser les interactions réalisées par Playwright :
+
+```bash
+
+npx playwright test --headed
+
+```
+
+## 7. Configuration Playwright
+
+La configuration générale du projet est définie dans le fichier `playwright.config.ts`.
+
+Elle centralise les paramètres d'exécution des tests.
+
+Les principaux paramètres configurés sont :
+
+| Paramètre | Description |
+
+|---|---|
+
+| `testDir` | Répertoire contenant les tests : `./tests` |
+
+| `fullyParallel` | Autorise l'exécution parallèle des tests |
+
+| `reporter` | Génère un rapport HTML |
+
+| `projects` | Définit les navigateurs utilisés pour les tests |
+
+| `trace` | Active la capture de traces lors du premier nouvel essai après un échec |
+
+Les navigateurs configurés sont Chromium, Firefox et WebKit.
+
+## 8. Rapports d'exécution
+
+Playwright permet de consulter les résultats des tests dans un rapport HTML.
+
+### 8.1. Générer le rapport
+
+Le rapport est généré à la suite de l'exécution des tests.
+
+```bash
+
+npx playwright test
+
+```
+
+### 8.2. Consulter le rapport HTML
+
+Pour ouvrir le rapport dans le navigateur :
+
+```bash
+
+npx playwright show-report
+
+```
+
+Le rapport permet notamment de consulter :
+
+- Le nombre de tests exécutés.
+
+- Le nombre de tests réussis.
+
+- Le nombre de tests échoués.
+
+- Les scénarios ignorés.
+
+- Les détails des erreurs rencontrées.
+
+- Les informations relatives à l'exécution des tests.
+
+## 9. Traçabilité avec Squash
+
+Les scénarios automatisés sont associés aux cas de test fonctionnels définis dans Squash.
+
+Cette association permet de faire le lien entre les exigences fonctionnelles, les cas de test et leur automatisation.
+
+| Référence Squash | Fichier de test |
+
+|---|---|
+
+| CT-INS-001 | `tests/ct-ins-001.spec.ts` |
+
+| CT-INS-002 | `tests/ct-ins-002.spec.ts` |
+
+| CT-INS-004 | `tests/ct-ins-004.spec.ts` |
+
+Les références Squash sont également utilisées dans les noms des fichiers de tests afin de faciliter leur identification.
+
+## 10. Interprétation des résultats
+
+Les résultats d'exécution peuvent présenter différents statuts :
+
+| Statut | Signification |
+
+|---|---|
+
+| PASSED | Le test s'est exécuté avec succès. Les vérifications attendues sont conformes. |
+
+| FAILED | Le test a échoué. Une ou plusieurs vérifications n'ont pas été satisfaites, ou une erreur est survenue pendant l'exécution. |
+
+| SKIPPED | Le test n'a pas été exécuté, car il a été ignoré ou désactivé. |
+
+En cas d'échec, le rapport HTML permet d'identifier le scénario concerné et de consulter les informations nécessaires à l'analyse.
+
+## 11. Bonnes pratiques de développement
+
+Afin de garantir la lisibilité et la maintenabilité du projet, les règles suivantes sont à respecter :
+
+- Utiliser des noms explicites pour les fichiers et les tests.
+
+- Conserver une correspondance entre les références Squash et les scénarios automatisés.
+
+- Organiser les tests par fonctionnalité.
+
+- Privilégier la réutilisation du code lorsque cela est pertinent.
+
+- Éviter les répétitions inutiles dans les scénarios.
+
+- Vérifier le résultat des tests avant de créer une Pull Request.
+
+- Effectuer les développements sur des branches dédiées.
+
+- Faire relire les modifications avant leur fusion dans `main`.
+
+## 12. État du projet
+
+Le projet utilise désormais TypeScript et Playwright Test pour l'automatisation des scénarios.
+
+La migration depuis l'ancienne architecture Python / Pytest est terminée.
+
+Les anciens fichiers Python ont été supprimés du dépôt.
+
+L'ensemble des scénarios automatisés est désormais regroupé dans le dossier `tests/`.
+
+Les évolutions du framework et l'ajout de nouveaux scénarios se poursuivent dans cette architecture.
+Demo Web Shop
+ 
