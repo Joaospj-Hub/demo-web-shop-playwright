@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test('CT-INS-001 : inscription refusée avec un mot de passe de 5 caractères', async ({ page }) => {
+test("CT-INS-001 : inscription refusée avec un mot de passe de 5 caractères", async ({ page }) => {
     // 1. Ouvrir la page d'inscription
     await page.goto("https://demowebshop.tricentis.com/register");
     // 2. Saisir « jp.test.s1.001@example.com » dans Email
@@ -20,6 +20,6 @@ test('CT-INS-001 : inscription refusée avec un mot de passe de 5 caractères', 
     // 9. Vérifier que le message d'erreur s'affiche
     await expect(page.getByText("The password should have at least 6 characters.")).toBeVisible();
     // 10. Vérifier que le lien « Log in » est visible
-    await expect(page.getByText("Log in")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Log in" })).toBeVisible();
     await expect(page.getByText("jp.test.s1.001@example.com")).not.toBeVisible();
 });

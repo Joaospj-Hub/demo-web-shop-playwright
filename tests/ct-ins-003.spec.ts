@@ -22,6 +22,6 @@ test("CT-INS-003 : inscription refusée avec un mot de passe de 1 caractère", a
     // 9. Vérifier que le message d'erreur s'affiche
     await expect(page.getByText("The password should have at least 6 characters.")).toBeVisible();
     // 10. Vérifier que le lien « Log in » est visible
-    await expect(page.getByText("Log in")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Log in" })).toBeVisible();
     await expect(page.getByText(email)).not.toBeVisible();
 });
