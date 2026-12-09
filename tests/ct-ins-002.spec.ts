@@ -20,7 +20,7 @@ test('CT-INS-002 : Inscription refusée avec un mot de passe vide', async ({ pag
     // 9. Vérifier que le message d'erreur s'affiche
     await expect(page.getByText("Password is required.")).toHaveCount(2);
     // 10. Vérifier que le lien « Log in » est visible
-    await expect(page.getByText("Log in")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Log in" })).toBeVisible();
     await expect(page.getByText("jp.test.s1.002@example.com")).not.toBeVisible();
 });
 
