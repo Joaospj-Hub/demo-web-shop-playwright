@@ -12,9 +12,9 @@ test("CT-INS-006 : Vérifier la présence des champs du formulaire", async ({ pa
     // 5.Vérifier la présence du champ Last name 
     await expect(page.getByRole("textbox", { name: "Last name" })).toBeVisible();
     // 6.Vérifier la présence du champ Password
-    await expect(page.getByRole('textbox', { name: 'Password:', exact: true })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: 'Password:', exact: true })).toBeVisible();
     // 7.Vérifier la présence du champ Confirm Password
-    await expect(page.getByRole('textbox', { name: 'Confirm password:' })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: 'Confirm password:' })).toBeVisible();
     // 8.Vérifier la présence du champ Email
     await expect(page.getByRole("textbox", { name: "Email" })).toBeVisible();
     // 9.Vérifier la présence du bouton Register
